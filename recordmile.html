@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mile Rewards - Record Trip</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 1em 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0 0 0 20px;
+            font-size: 1.8em;
+        }
+
+        /* --- NAVIGATION & MOBILE MENU STYLES --- */
+        nav {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 15px;
+            margin: 0 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .mobile-nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            background: #0056b3;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            z-index: 10;
+        }
+        
+        .mobile-nav-links a {
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid #004085;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 10px 0;
+            }
+            header h1 {
+                margin-left: 15px;
+            }
+            nav {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-nav-links.open {
+                display: flex;
+            }
+        }
+        /* --- END OF NAVIGATION STYLES --- */
+
+        /* Form Styling */
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="number"], 
+        input[type="text"], 
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1e7e34;
+        }
+
+        #status-message {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e9f7ef;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MileRewards</h1>
+        <nav id="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="recordmile.html">Record Trip</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <div class="hamburger" id="hamburger-menu">&#9776;</div>
+    </header>
+
+    <div class="mobile-nav-links" id="mobile-menu-links">
+        <a href="index.html">Home</a>
+        <a href="recordmile.html">Record Trip</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+    </div>
+
+    <div class="container">
+        <div class="form-section">
+            <h2>Record Your Trip Details</h2>
+            <form id="trip-form">
+                <label for="mode">Mode of Transport:</label>
+                <select id="mode" name="mode" required>
+                    <option value="walk">Walk</option>
+                    <option value="bike">Bike</option>
+                    <option value="public">Public Transit</option>
+                    <option value="car">Car (Lowest Reward)</option>
+                </select>
+
+                <label for="distance">Distance:</label>
+                <input type="number" id="distance" name="distance" step="0.01" min="0" required>
+
+                <label for="unit">Distance Unit:</label>
+                <select id="unit" name="unit" required>
+                    <option value="km">Kilometers (km)</option>
+                    <option value="mi">Miles (mi)</option>
+                </select>
+                
+                <label for="time-minutes">Time Taken (in minutes):</label>
+                <input type="number" id="time-minutes" name="time-minutes" min="1" required>
+
+                <label for="user-name">Who Recorded This Trip:</label>
+                <input type="text" id="user-name" name="user-name" required>
+
+                <button type="submit">Record Trip & Calculate Reward</button>
+            </form>
+            
+            <div id="status-message"></div>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu Toggle Logic
+        document.getElementById('hamburger-menu').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu-links');
+            menu.classList.toggle('open');
+        });
+
+        // --- Existing Trip Recording Logic ---
+        const REWARD_RATES = {
+            walk: 0.50, bike: 0.45, public: 0.20, car: 0.05,
+        };
+        const KM_TO_MILES = 0.621371;
+
+        function getStorageData() {
+            const data = localStorage.getItem('mileRewardsData');
+            const defaultData = { 
+                totalReward: 0, 
+                trips: [], 
+                paymentPreference: { method: 'bank', detail: '' } 
+            };
+            let parsedData = data ? JSON.parse(data) : defaultData;
+            if (!parsedData.paymentPreference) {
+                parsedData.paymentPreference = defaultData.paymentPreference;
+            }
+            return parsedData;
+        }
+
+        function saveStorageData(data) {
+            localStorage.setItem('mileRewardsData', JSON.stringify(data));
+        }
+
+        document.getElementById('trip-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const mode = document.getElementById('mode').value;
+            const distance = parseFloat(document.getElementById('distance').value);
+            const unit = document.getElementById('unit').value;
+            const timeMinutes = parseInt(document.getElementById('time-minutes').value);
+            const userName = document.getElementById('user-name').value.trim();
+            const statusMessage = document.getElementById('status-message');
+
+            let distanceInMiles = distance;
+            if (unit === 'km') {
+                distanceInMiles = distance * KM_TO_MILES;
+            }
+
+            const rate = REWARD_RATES[mode] || 0;
+            const tripReward = distanceInMiles * rate;
+
+            const data = getStorageData();
+            data.totalReward += tripReward;
+            data.trips.push({
+                date: new Date().toLocaleDateString(),
+                mode,
+                distance: distance.toFixed(2),
+                unit,
+                timeMinutes,
+                user: userName,
+                reward: tripReward.toFixed(2)
+            });
+            saveStorageData(data);
+
+            statusMessage.style.display = 'block';
+            statusMessage.innerHTML = 
+                `🎉 Trip recorded! ${userName} earned $${tripReward.toFixed(2)} for a ${timeMinutes} minute trip.<br>New Total Rewards: $${data.totalReward.toFixed(2)}`;
+            
+            document.getElementById('distance').value = '';
+            document.getElementById('time-minutes').value = '';
+            document.getElementById('user-name').value = '';
+        });
+    </script>
+</body>
+</html>

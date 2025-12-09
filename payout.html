@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mile Rewards - Payout Settings</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 1em 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0 0 0 20px;
+            font-size: 1.8em;
+        }
+
+        /* --- NAVIGATION & MOBILE MENU STYLES --- */
+        nav {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 15px;
+            margin: 0 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .mobile-nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            background: #0056b3;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            z-index: 10;
+        }
+        
+        .mobile-nav-links a {
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid #004085;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 10px 0;
+            }
+            header h1 {
+                margin-left: 15px;
+            }
+            nav {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-nav-links.open {
+                display: flex;
+            }
+        }
+        /* --- END OF NAVIGATION STYLES --- */
+
+        /* Payout Section Styles */
+        .payout-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        .payout-section h2 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payout-section label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .payout-section select,
+        .payout-section input[type="text"],
+        .payout-section input[type="number"] { /* Added number input styling */
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .payout-section button {
+            background-color: #28a745; /* Changed button color to green for Payout action */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        #save-preference-btn {
+            background-color: #007bff;
+            margin-top: 5px;
+            padding: 10px 20px;
+        }
+        
+        #save-preference-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .payout-section button:hover {
+            background-color: #1e7e34;
+        }
+
+        #payout-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .current-rewards-box {
+            background-color: #e9f7ef;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        #current-rewards-display {
+            font-size: 2em;
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MileRewards</h1>
+        <nav id="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="recordmile.html">Record Trip</a>
+            <a href="payout.html">Payout Settings</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <div class="hamburger" id="hamburger-menu">&#9776;</div>
+    </header>
+
+    <div class="mobile-nav-links" id="mobile-menu-links">
+        <a href="index.html">Home</a>
+        <a href="recordmile.html">Record Trip</a>
+        <a href="payout.html">Payout Settings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+    </div>
+
+    <div class="container">
+        <div class="payout-section">
+            <h2>💳 Manage Payouts</h2>
+            
+            <div class="current-rewards-box">
+                Current Total Rewards: <br>
+                <span id="current-rewards-display">$0.00</span>
+            </div>
+            
+            <h3>1. Set Payout Preference</h3>
+            <form id="preference-form">
+                <label for="payout-method">Payout Method:</label>
+                <select id="payout-method" name="payout-method" required>
+                    <option value="bank">Bank Transfer (ACH/Wire)</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="bitcoin">Bitcoin (BTC)</option>
+                    <option value="ethereum">Ethereum (ETH)</option>
+                    <option value="giftcard">Gift Card</option>
+                </select>
+
+                <label for="payout-detail" id="detail-label">Bank Account Number or Routing Info:</label>
+                <input type="text" id="payout-detail" name="payout-detail" required>
+
+                <button type="submit" id="save-preference-btn">Save Payout Preference</button>
+            </form>
+            
+            <hr style="margin: 30px 0;">
+
+            <h3>2. Request Withdrawal</h3>
+            <form id="withdrawal-form">
+                <label for="withdrawal-amount">Amount to Withdraw ($):</label>
+                <input type="number" id="withdrawal-amount" name="withdrawal-amount" step="0.01" min="0.01" required>
+
+                <p id="payout-feedback"></p>
+
+                <button type="submit">Request Payout Now</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu Toggle Logic
+        document.getElementById('hamburger-menu').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu-links');
+            menu.classList.toggle('open');
+        });
+        
+        // --- Storage Functions ---
+        function getStorageData() {
+            const data = localStorage.getItem('mileRewardsData');
+            const defaultData = { 
+                totalReward: 0, 
+                trips: [], 
+                paymentPreference: { method: 'bank', detail: '' } 
+            };
+            let parsedData = data ? JSON.parse(data) : defaultData;
+            // Ensure data structure integrity
+            if (!parsedData.paymentPreference) {
+                parsedData.paymentPreference = defaultData.paymentPreference;
+            }
+            return parsedData;
+        }
+
+        function saveStorageData(data) {
+            localStorage.setItem('mileRewardsData', JSON.stringify(data));
+        }
+        
+        // --- Payout Preference Logic ---
+        function updateDetailLabel(method) {
+            const label = document.getElementById('detail-label');
+            let text = 'Account Detail:';
+            switch(method) {
+                case 'paypal': text = 'PayPal Email Address:'; break;
+                case 'bitcoin': case 'ethereum': text = 'Crypto Wallet Address:'; break;
+                case 'giftcard': text = 'Preferred Gift Card (e.g., Amazon, Visa):'; break;
+                case 'bank': default: text = 'Bank Account Number or Routing Info:'; break;
+            }
+            if(label) label.textContent = text;
+        }
+
+        function loadPayoutData() {
+            const data = getStorageData();
+            
+            // Display current total rewards
+            document.getElementById('current-rewards-display').textContent = `$${data.totalReward.toFixed(2)}`;
+
+            // Load saved preference
+            const select = document.getElementById('payout-method');
+            const detailInput = document.getElementById('payout-detail');
+            if (select && detailInput) {
+                select.value = data.paymentPreference.method;
+                detailInput.value = data.paymentPreference.detail;
+                updateDetailLabel(data.paymentPreference.method);
+            }
+        }
+
+        // Event listener to change the label when the method changes
+        document.getElementById('payout-method')?.addEventListener('change', function() {
+            updateDetailLabel(this.value);
+        });
+
+        // Event listener for saving the preference
+        document.getElementById('preference-form')?.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const method = document.getElementById('payout-method').value;
+            const detail = document.getElementById('payout-detail').value.trim();
+            const feedback = document.getElementById('payout-feedback');
+
+            const data = getStorageData();
+            data.paymentPreference.method = method;
+            data.paymentPreference.detail = detail;
+            saveStorageData(data);
+
+            feedback.style.color = 'green';
+            feedback.textContent = `✅ Payout preference saved successfully! Method: ${method}`;
+        });
+        
+        // --- New Withdrawal Logic ---
+        document.getElementById('withdrawal-form')?.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const withdrawalAmount = parseFloat(document.getElementById('withdrawal-amount').value);
+            const feedback = document.getElementById('payout-feedback');
+            const data = getStorageData();
+            const currentTotal = data.totalReward;
+            const detail = data.paymentPreference.detail;
+            const method = data.paymentPreference.method;
+
+            // 1. Check if payment details are set
+            if (!detail) {
+                feedback.style.color = 'red';
+                feedback.textContent = `🚫 Please save your payout preference (method and detail) before requesting a withdrawal.`;
+                return;
+            }
+            
+            // 2. Check for valid amount and minimum
+            if (isNaN(withdrawalAmount) || withdrawalAmount <= 0.00) {
+                feedback.style.color = 'red';
+                feedback.textContent = `🚫 Please enter a valid amount greater than $0.00.`;
+                return;
+            }
+
+            // 3. Check if user has enough rewards
+            if (withdrawalAmount > currentTotal) {
+                feedback.style.color = 'red';
+                feedback.textContent = `🚫 Insufficient funds. You only have $${currentTotal.toFixed(2)} in rewards.`;
+                return;
+            }
+            
+            // 4. Process Withdrawal
+            data.totalReward -= withdrawalAmount;
+            
+            // Ensure the total reward doesn't go negative due to floating point arithmetic errors
+            data.totalReward = Math.max(0, data.totalReward); 
+            
+            saveStorageData(data);
+
+            // Update UI
+            document.getElementById('withdrawal-amount').value = ''; // Clear input
+            document.getElementById('current-rewards-display').textContent = `$${data.totalReward.toFixed(2)}`;
+            
+            feedback.style.color = 'green';
+            feedback.textContent = `✅ Payout of $${withdrawalAmount.toFixed(2)} requested via ${method}! New balance: $${data.totalReward.toFixed(2)}`;
+        });
+
+        window.onload = loadPayoutData;
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mile Rewards - Contact Us</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 1em 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0 0 0 20px;
+            font-size: 1.8em;
+        }
+
+        /* --- NAVIGATION & MOBILE MENU STYLES --- */
+        nav {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 15px;
+            margin: 0 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .mobile-nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            background: #0056b3;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            z-index: 10;
+        }
+        
+        .mobile-nav-links a {
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid #004085;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 10px 0;
+            }
+            header h1 {
+                margin-left: 15px;
+            }
+            nav {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-nav-links.open {
+                display: flex;
+            }
+        }
+        /* --- END OF NAVIGATION STYLES --- */
+
+        .content-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .content-card h2 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-detail {
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        .contact-detail strong {
+            display: block;
+            color: #333;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MileRewards</h1>
+        <nav id="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="recordmile.html">Record Trip</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <div class="hamburger" id="hamburger-menu">&#9776;</div>
+    </header>
+
+    <div class="mobile-nav-links" id="mobile-menu-links">
+        <a href="index.html">Home</a>
+        <a href="recordmile.html">Record Trip</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+    </div>
+
+    <div class="container">
+        <div class="content-card">
+            <h2>Get in Touch</h2>
+            <p>We'd love to hear from you! Whether you have questions, suggestions for new modes of transport, or need support, please reach out.</p>
+
+            <div class="contact-detail">
+                <strong>Email Support</strong>
+                <a href="mailto:support@milerewards.com">support@milerewards.com</a>
+            </div>
+
+            <div class="contact-detail">
+                <strong>General Inquiries</strong>
+                <a href="mailto:info@milerewards.com">info@milerewards.com</a>
+            </div>
+
+            <p style="margin-top: 30px;">Our team typically responds within 24 hours.</p>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu Toggle Logic
+        document.getElementById('hamburger-menu').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu-links');
+            menu.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

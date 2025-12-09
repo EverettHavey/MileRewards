@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Mile Rewards</title>
+    <style>
+        /* General Styles - Copied from index.html for consistency */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 1em 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0 0 0 20px;
+            font-size: 1.8em;
+        }
+        
+        nav {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 15px;
+            margin: 0 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+        
+        /* Basic mobile nav structure (for completeness, assuming a full implementation would match index.html) */
+        .hamburger, .mobile-nav-links {
+            display: none; 
+        }
+
+        /* About Us Page Specific Styles */
+        .about-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+        }
+        
+        .about-section h2 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        /* --- Team Section Styles --- */
+        .team-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .team-member {
+            flex-basis: calc(33% - 20px); /* Three members per row, with gap */
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            min-width: 250px;
+        }
+
+        /* Placeholder styles for images */
+        .team-member .image-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; /* Circular placeholder */
+            background-color: #ced4da;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8em;
+            color: #495057;
+            border: 3px solid #007bff;
+        }
+
+        .team-member h3 {
+            margin: 5px 0;
+            color: #333;
+        }
+
+        .team-member p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.95em;
+        }
+        
+        /* Responsive design for team members */
+        @media (max-width: 768px) {
+            .team-member {
+                flex-basis: calc(50% - 20px); /* Two members per row on tablets */
+            }
+        }
+
+        @media (max-width: 500px) {
+            .team-member {
+                flex-basis: 100%; /* One member per row on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MileRewards</h1>
+        <nav id="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="recordmile.html">Record Trip</a>
+            <a href="payout.html">Payout Settings</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <div class="hamburger" id="hamburger-menu">&#9776;</div>
+    </header>
+
+    <div class="container">
+        <div class="about-section">
+            <h2>🌍 Our Mission</h2>
+            <p>At MileRewards, we believe in a healthier planet and healthier communities. Our mission is to incentivize sustainable and active transportation choices—walking, biking, and public transit—by turning those miles into real, tangible rewards for our users.</p>
+            <p>We are dedicated to building a platform that is easy to use, environmentally conscious, and financially rewarding.</p>
+
+            <hr>
+
+            <h2>Meet the Team</h2>
+            <div class="team-container">
+                
+                <div class="team-member">
+                    <div class="image-placeholder">Image of Jeffery</div>
+                    <h3>Jeffery Nehzlin</h3>
+                    <p>President & CEO</p>
+                    <p><em>(From Canada 🇨🇦)</em></p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="image-placeholder">Image of VP</div>
+                    <h3>Jane Doe</h3>
+                    <p>Vice-President</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="image-placeholder">Image of Robert</div>
+                    <h3>Robert Slinz</h3>
+                    <p>Rewards Manager</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    </body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mile Rewards - Track Your Miles, Earn Rewards</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 1em 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0 0 0 20px;
+            font-size: 1.8em;
+        }
+        
+        /* --- NAVIGATION & MOBILE MENU STYLES --- */
+        nav {
+            display: flex;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 15px;
+            margin: 0 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .mobile-nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            background: #0056b3;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            z-index: 10;
+        }
+        
+        .mobile-nav-links a {
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid #004085;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 10px 0;
+            }
+            header h1 {
+                margin-left: 15px;
+            }
+            nav {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-nav-links.open {
+                display: flex;
+            }
+        }
+        /* --- END OF NAVIGATION STYLES --- */
+
+        /* --- Hero Section Styles --- */
+        .hero {
+            min-height: 400px;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-bottom: 30px;
+            overflow: hidden;
+            
+            /* Assuming the scene illustration is the background */
+            background-color: #e6e9f0; 
+        }
+        
+        .hero-content {
+            padding: 40px;
+            max-width: 700px;
+            
+            /* Set background to white/light for dark text contrast */
+            background-color: rgba(255, 255, 255, 0.9); 
+            
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+            position: relative;
+            width: 90%;
+            min-height: 250px;
+            
+            /* To simulate the visual from the image, we will use the user's image as background */
+            background-image: url('images/hero-image.webp');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* The overlay/banner shown in the user's image must be targeted */
+        .hero-content div {
+            padding: 20px;
+            /* Set the immediate text container background to transparent */
+            background-color: transparent; 
+            border-radius: 5px;
+        }
+        
+        .hero h2 {
+            font-size: 3em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            /* Set heading text color to Black */
+            color: #000000; 
+        }
+
+        /* NEW STYLE FOR THE PROMOTIONAL TEXT (NOW H1) */
+        .hero h1 {
+            font-size: 1.5em; /* Set size appropriate for a subtitle/promotional line */
+            margin-bottom: 30px;
+            color: #000000; 
+            font-weight: 600; /* Made slightly bolder */
+            line-height: 1.4;
+        }
+
+        .hero-button {
+            background-color: #ffc107;
+            color: #333;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .hero-button:hover {
+            background-color: #e0a800;
+        }
+        /* --- End Hero Section Styles --- */
+
+        /* Rewards Summary Styles */
+        .summary-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .summary-box h3 {
+            color: #007bff;
+            margin-top: 0;
+        }
+
+        #total-rewards {
+            font-size: 3em;
+            font-weight: bold;
+            color: #28a745;
+            display: block;
+            margin: 10px 0;
+        }
+        
+        /* Trip History Styles (New section for displaying trips) */
+        .trip-history-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .trip-history-section h3 {
+            color: #6c757d;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        #trip-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        #trip-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        #trip-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .trip-detail-label {
+            font-weight: bold;
+            color: #007bff;
+            margin-right: 10px;
+        }
+
+        .trip-reward {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        #no-trips-message {
+            text-align: center;
+            color: #6c757d;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MileRewards</h1>
+        <nav id="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="recordmile.html">Record Trip</a>
+            <a href="payout.html">Payout Settings</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+        <div class="hamburger" id="hamburger-menu">&#9776;</div>
+    </header>
+
+    <div class="mobile-nav-links" id="mobile-menu-links">
+        <a href="index.html">Home</a>
+        <a href="recordmile.html">Record Trip</a>
+        <a href="payout.html">Payout Settings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-content">
+                <div> 
+                    <h2>Track Your Miles, Earn Real Rewards.</h2>
+                    <h1>We reward you for choosing sustainable and active transportation. Start earning money for walking, biking, or taking public transit today!</h1>
+                    <a href="recordmile.html" class="hero-button">Start Tracking Now!</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>💰 Your Total Rewards</h3>
+            <span id="total-rewards">$0.00</span>
+            <p>Ready to request a payout? <a href="payout.html">Manage Payouts</a></p>
+        </div>
+        
+        <div class="trip-history-section">
+            <h3>Recent Trip History</h3>
+            <ul id="trip-list">
+                </ul>
+            <p id="no-trips-message" style="display: none;">No trips recorded yet. Start earning rewards by recording your first trip!</p>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu Toggle Logic
+        document.getElementById('hamburger-menu').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu-links');
+            menu.classList.toggle('open');
+        });
+
+        // --- Core Application Logic ---
+        function getStorageData() {
+            const data = localStorage.getItem('mileRewardsData');
+            const defaultData = { 
+                totalReward: 0, 
+                trips: [],
+                paymentPreference: { method: 'bank', detail: '' } 
+            };
+            return data ? JSON.parse(data) : defaultData;
+        }
+
+        function saveStorageData(data) {
+            localStorage.setItem('mileRewardsData', JSON.stringify(data));
+        }
+
+        function renderDashboard() {
+            const data = getStorageData();
+            
+            // Update Total Rewards Display
+            document.getElementById('total-rewards').textContent = `$${data.totalReward.toFixed(2)}`;
+            
+            // Render Trip History
+            const tripList = document.getElementById('trip-list');
+            const noTripsMessage = document.getElementById('no-trips-message');
+            tripList.innerHTML = ''; // Clear previous list
+
+            if (data.trips.length === 0) {
+                noTripsMessage.style.display = 'block';
+                return;
+            }
+            
+            noTripsMessage.style.display = 'none';
+
+            // Show up to the 5 most recent trips
+            const recentTrips = data.trips.slice(-5).reverse(); 
+
+            recentTrips.forEach(trip => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div>
+                        <span class="trip-detail-label">${trip.date} - ${trip.type} (${trip.miles.toFixed(1)} mi)</span>
+                        <span class="trip-detail-description">${trip.description}</span>
+                    </div>
+                    <span class="trip-reward">+ $${trip.reward.toFixed(2)}</span>
+                `;
+                tripList.appendChild(li);
+            });
+        }
+
+        // Initialize the dashboard on page load
+        window.onload = renderDashboard;
+    </script>
+</body>
+</html>
